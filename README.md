@@ -1,16 +1,14 @@
 # vulnlab
 
 [![ci](https://github.com/samiali38183/vulnlab/actions/workflows/ci.yml/badge.svg)](https://github.com/samiali38183/vulnlab/actions/workflows/ci.yml)
-![python](https://img.shields.io/badge/python-3.12-blue)
-![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-**A lab of three small vulnerable web services that run only on localhost. Each bug is exploited, fixed, scanned by a static analyzer and matched by a log detection rule, and the results of all four are recorded.**
+A lab of three small vulnerable web services that run only on localhost. Each bug has an exploit test, a fix, a static-analyzer scan and a log detection rule, with a record of what each one caught.
 
 ![Table for three labs (SSRF via redirect, SQL injection, IDOR). Proof and fix: 26, 9 and 37 lab tests pass. sinkline scan on vulnerable and fixed code: 1 and 1 findings for SSRF and SQL injection (a correct finding, then a false alarm on the fix), 0 and 0 for IDOR because it is not a taint flow. Sigma log rule: 1 alert on the attack log and 0 on the benign log for all three.](docs/img/hero.png)
 
 *All 137 tests pass. Each bug is proven on the vulnerable service and blocked on the fixed one, and the places where my static analyzer gets it wrong are left in and written up.*
 
-**What it does, in plain terms.** For each of three common web bugs there is a tiny app that has the bug and a second copy with the fix. Tests show the attack working on the first and failing on the second. Then two security tools are pointed at the same bug, a code scanner and a rule that watches the web server's log, to see what each one catches and misses.
+For each of three common web bugs there is a tiny app that has the bug and a second copy with the fix. Tests show the attack working on the first and failing on the second. Then two security tools are pointed at the same bug, a code scanner and a rule that watches the web server's log, to see what each one catches and misses.
 
 ## Technical overview
 
